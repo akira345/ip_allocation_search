@@ -9,9 +9,12 @@
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "packageRules": [
     {
-      "description": "Automerge non-major updates if tests pass",
+      "description": "テスト成功後、major以外の更新を自動マージ",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -24,7 +27,7 @@
       "platformAutomerge": true
     },
     {
-      "description": "Require manual review for major updates",
+      "description": "major更新は手動レビュー必須",
       "matchUpdateTypes": [
         "major"
       ],
@@ -34,18 +37,12 @@
       ]
     },
     {
-      "description": "Group security updates with high priority",
-      "matchUpdateTypes": [
-        "patch"
-      ],
-      "matchCurrentVersion": "!/^0/",
-      "automerge": true,
+      "description": "セキュリティ更新をグループ化し、優先度を上げる",
+      "matchIsSecurityUpdate": true,
       "groupName": "security updates",
+      "prPriority": 10,
       "labels": [
         "security"
-      ],
-      "matchPackageNames": [
-        "*"
       ]
     }
   ]
