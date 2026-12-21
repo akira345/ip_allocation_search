@@ -12,6 +12,13 @@
   "lockFileMaintenance": {
     "enabled": true
   },
+  "vulnerabilityAlerts": {
+    "groupName": "security updates",
+    "labels": [
+      "security"
+    ],
+    "automerge": false
+  },
   "packageRules": [
     {
       "description": "テスト成功後、major以外の更新を自動マージ",
@@ -34,15 +41,6 @@
       "automerge": false,
       "labels": [
         "breaking-change"
-      ]
-    },
-    {
-      "description": "セキュリティ更新をグループ化し、優先度を上げる",
-      "matchIsSecurityUpdate": true,
-      "groupName": "security updates",
-      "prPriority": 10,
-      "labels": [
-        "security"
       ]
     }
   ]
