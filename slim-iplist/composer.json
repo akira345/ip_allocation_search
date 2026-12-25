@@ -33,8 +33,8 @@
     "require-dev": {
         "jangregor/phpstan-prophecy": "2.3.0",
         "phpspec/prophecy-phpunit": "2.5.0",
-        "phpstan/extension-installer": "1.4.3",
-        "phpstan/phpstan": "2.3.5",
+        "phpstan/extension-installer": "1.4.4",
+        "phpstan/phpstan": "2.4.1",
         "phpunit/phpunit": "12.5.43",
         "squizlabs/php_codesniffer": "4.0.4"
     },
